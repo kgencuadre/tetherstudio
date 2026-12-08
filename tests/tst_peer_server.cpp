@@ -570,7 +570,14 @@ private slots:
             QCOMPARE(reply.status, 200);
             QCOMPARE(QJsonDocument::fromJson(reply.body).array().size(), kPhotos);
         }
-        QVERIFY2(elapsed < 50, qPrintable(QStringLiteral("tardó %1 ms").arg(elapsed)));
+        // Windows tarda mucho más en abrir mil archivos (antivirus incluido).
+#if defined(Q_OS_WIN)
+        constexpr qint64 kMaxMs = 1000;
+#else
+        constexpr qint64 kMaxMs = 50;
+#endif
+        qInfo() << "lista de" << kPhotos << "fotos en" << elapsed << "ms";
+        QVERIFY2(elapsed < kMaxMs, qPrintable(QStringLiteral("tardó %1 ms").arg(elapsed)));
     }
 
     void stopClosesThePort() {

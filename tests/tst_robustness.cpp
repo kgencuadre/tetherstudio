@@ -6,8 +6,30 @@
 #include "core/session/SessionCheck.h"
 #include "core/util/AtomicFile.h"
 
+#if defined(Q_OS_WIN)
+#include <qt_windows.h>
+#endif
+
 using namespace tetherstudio;
 using Step = MockBackend::Step;
+
+namespace {
+
+// Enlace simbólico de verdad. En Windows, QFile::link crea un acceso directo (.lnk),
+// que con nombre .JPG es un archivo corriente y no prueba nada.
+bool makeSymlink(const QString& target, const QString& link) {
+#if defined(Q_OS_WIN)
+    const std::wstring from = QDir::toNativeSeparators(link).toStdWString();
+    const std::wstring to = QDir::toNativeSeparators(target).toStdWString();
+    // Sin «modo de desarrollador» ni permisos de administrador, falla.
+    constexpr DWORD kUnprivileged = 0x2;  // SYMBOLIC_LINK_FLAG_ALLOW_UNPRIVILEGED_CREATE
+    return CreateSymbolicLinkW(from.c_str(), to.c_str(), kUnprivileged) != 0;
+#else
+    return QFile::link(target, link);
+#endif
+}
+
+}  // namespace
 
 // Puerta F3: batería de casos de punta a punta (cámara simulada → hilo de
 // cámara → disco → session.json). En cada caso, al final: ninguna foto perdida,
@@ -176,7 +198,7 @@ private slots:
         QTemporaryDir elsewhere;
         const QString secret = elsewhere.filePath("privado.jpg");
         QVERIFY(AtomicFile::write(secret, MockBackend::makeJpeg(9)).has_value());
-        if (!QFile::link(secret, rig.app->inboxDir() + "/X.JPG"))
+        if (!makeSymlink(secret, rig.app->inboxDir() + "/X.JPG"))
             QSKIP("Este sistema no deja crear enlaces simbólicos");
         QCOMPARE(rig.app->importInbox(), 0);
         QVERIFY(!QFileInfo::exists(rig.app->sessionFolder() + "/photos/X.JPG"));
