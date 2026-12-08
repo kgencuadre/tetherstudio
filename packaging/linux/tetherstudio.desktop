@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=TetherStudio
+GenericName=Tethering para estudios
+Comment=Fotos de la cámara directamente a la sesión del cliente
+Exec=TetherStudio
+Icon=tetherstudio
+Categories=Graphics;Photography;
+Terminal=false

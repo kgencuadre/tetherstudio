@@ -1,0 +1,5 @@
+find_package(Qt6 REQUIRED COMPONENTS Network)
+add_executable(tetherstudio-discover main.cpp)
+target_link_libraries(tetherstudio-discover PRIVATE Qt6::Core Qt6::Network)
+tetherstudio_warnings(tetherstudio-discover)
+set_target_properties(tetherstudio-discover PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")

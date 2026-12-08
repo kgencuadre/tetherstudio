@@ -1,0 +1,67 @@
+{
+    "lastProjectionHash": "0c932b3cdbeffa35ef2addbe137badd85f6af5d728e947b0e74b189be68f7550",
+    "originStationId": "de843a24-25eb-4169-90c3-1699d231f127",
+    "photos": {
+        "DSC09126.JPG": {
+            "photoId": "fdb36909-1475-4971-bf54-acfb0436408d",
+            "size": 272078
+        },
+        "DSC09127.JPG": {
+            "photoId": "4f6eb9a9-a3cd-489f-904c-f6104ebd256d",
+            "size": 251472
+        },
+        "DSC09128.JPG": {
+            "photoId": "ef1f1abb-f770-4377-a8a2-76cc5ab25d89",
+            "size": 306610
+        },
+        "DSC09129.JPG": {
+            "photoId": "a3ef934d-687e-4432-b05f-3fc5c392bfea",
+            "size": 206761
+        }
+    },
+    "registers": {
+        "4f6eb9a9-a3cd-489f-904c-f6104ebd256d": {
+            "picked": [
+                true,
+                "1795948532673:2:de843a24-25eb-4169-90c3-1699d231f127"
+            ],
+            "rating": [
+                3,
+                "1795948532673:3:de843a24-25eb-4169-90c3-1699d231f127"
+            ]
+        },
+        "a3ef934d-687e-4432-b05f-3fc5c392bfea": {
+            "picked": [
+                true,
+                "1795948532673:6:de843a24-25eb-4169-90c3-1699d231f127"
+            ],
+            "rating": [
+                3,
+                "1795948532673:7:de843a24-25eb-4169-90c3-1699d231f127"
+            ]
+        },
+        "ef1f1abb-f770-4377-a8a2-76cc5ab25d89": {
+            "picked": [
+                true,
+                "1795948532673:4:de843a24-25eb-4169-90c3-1699d231f127"
+            ],
+            "rating": [
+                3,
+                "1795948532673:5:de843a24-25eb-4169-90c3-1699d231f127"
+            ]
+        },
+        "fdb36909-1475-4971-bf54-acfb0436408d": {
+            "picked": [
+                true,
+                "1795948532673:0:de843a24-25eb-4169-90c3-1699d231f127"
+            ],
+            "rating": [
+                3,
+                "1795948532673:1:de843a24-25eb-4169-90c3-1699d231f127"
+            ]
+        }
+    },
+    "schemaVersion": 2,
+    "serverSeq": 0,
+    "sessionId": "9d5e66dc-9482-5c04-b00f-928cbe6fc669"
+}

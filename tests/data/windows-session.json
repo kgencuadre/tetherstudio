@@ -1,0 +1,40 @@
+{
+    "createdAt": "2026-11-27T04:47:48Z",
+    "deal": {
+        "currency": "CLP",
+        "package": {
+            "extraBase": 3000,
+            "id": "e382cc00-f129-47f8-be93-39012192a204",
+            "included": 20,
+            "name": "Sutil",
+            "price": 70000,
+            "tiers": [
+                {
+                    "from": 10,
+                    "percent": true,
+                    "value": 30
+                }
+            ]
+        },
+        "paid": 10000
+    },
+    "name": "Prueba",
+    "photos": [
+        "DSC09126.JPG",
+        "DSC09127.JPG",
+        "DSC09128.JPG",
+        "DSC09129.JPG"
+    ],
+    "ratings": {
+        "DSC09126.JPG": 3,
+        "DSC09127.JPG": 3,
+        "DSC09128.JPG": 3,
+        "DSC09129.JPG": 3
+    },
+    "selected": [
+        "DSC09126.JPG",
+        "DSC09127.JPG",
+        "DSC09128.JPG",
+        "DSC09129.JPG"
+    ]
+}

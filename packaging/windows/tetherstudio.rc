@@ -1,0 +1,4 @@
+// Recursos del .exe de Windows: icono y manifiesto (rutas largas, Windows 10/11).
+// tetherstudio.ico lo genera tools/tetherstudio-icon (en la Mac, ver cross-zip.sh).
+IDI_ICON1 ICON "tetherstudio.ico"
+1 24 "tetherstudio.manifest"

@@ -1,0 +1,5 @@
+add_executable(tetherstudio-probe main.cpp)
+target_link_libraries(tetherstudio-probe PRIVATE PkgConfig::GPHOTO2)
+target_compile_definitions(tetherstudio-probe PRIVATE TETHERSTUDIO_VERSION="${PROJECT_VERSION}")
+tetherstudio_warnings(tetherstudio-probe)
+set_target_properties(tetherstudio-probe PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")

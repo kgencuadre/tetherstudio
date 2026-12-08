@@ -1,0 +1,122 @@
+# Compila, prueba y empaqueta en macOS, Linux y Windows. Los paquetes quedan como
+# artefactos de cada ejecución.
+# Solo a mano: desde el 29-nov-2026 se compila y se empaqueta en la Mac del estudio
+# (packaging/macos/make-app.sh y packaging/windows/cross-zip.sh).
+name: ci
+
+on:
+  workflow_dispatch:
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencias
+        run: brew install qt libgphoto2 libexif ninja pkg-config
+      - name: Compilar
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_PREFIX_PATH=$(brew --prefix) -DTETHERSTUDIO_WERROR=ON
+          cmake --build build
+      - name: Pruebas
+        run: ctest --test-dir build --output-on-failure
+      - name: Paquete
+        run: packaging/macos/make-app.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TetherStudio-macos
+          path: dist/*.dmg
+
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencias del sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build pkg-config libgphoto2-dev libexif-dev \
+            libgl1-mesa-dev libxkbcommon-dev libfuse2 file
+      - name: Qt 6.8
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.*'
+          modules: 'qtimageformats qthttpserver qtwebsockets'
+          cache: true
+      - name: Compilar
+        run: |
+          cmake -S . -B build -G Ninja
+          cmake --build build
+      - name: Pruebas
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: ctest --test-dir build --output-on-failure
+      - name: AppImage
+        run: packaging/linux/make-appimage.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TetherStudio-linux
+          path: |
+            dist/*.AppImage
+            dist/60-tetherstudio.rules
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - name: MSYS2 (UCRT64) con Qt 6 y libgphoto2
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: p7zip
+          pacboy: >-
+            toolchain:p cmake:p ninja:p pkgconf:p
+            qt6-base:p qt6-declarative:p qt6-svg:p qt6-imageformats:p qt6-tools:p
+            qt6-httpserver:p qt6-websockets:p
+            libgphoto2:p libexif:p
+      - name: Compilar
+        run: |
+          cmake -S . -B build -G Ninja
+          cmake --build build
+      - name: Pruebas
+        run: ctest --test-dir build --output-on-failure
+      - name: Zadig para WinUSB (se comprueba su firma)
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'zadig'
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          $exe = Join-Path $dir 'zadig.exe'
+          Invoke-WebRequest 'https://github.com/pbatard/libwdi/releases/download/v1.5.1/zadig-2.9.exe' -OutFile $exe
+          $sig = Get-AuthenticodeSignature $exe
+          if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'Akeo Consulting') {
+            throw "Firma de Zadig no válida: $($sig.Status) · $($sig.SignerCertificate.Subject)"
+          }
+          Write-Host "Zadig firmado por: $($sig.SignerCertificate.Subject)"
+          Write-Host "SHA-256: $((Get-FileHash $exe -Algorithm SHA256).Hash)"
+          Invoke-WebRequest 'https://www.gnu.org/licenses/gpl-3.0.txt' -OutFile (Join-Path $dir 'gpl-3.0.txt')
+      - name: Paquete
+        run: |
+          export TETHERSTUDIO_ZADIG="$(cygpath -u "$RUNNER_TEMP")/zadig/zadig.exe"
+          export TETHERSTUDIO_GPL3="$(cygpath -u "$RUNNER_TEMP")/zadig/gpl-3.0.txt"
+          packaging/windows/make-zip.sh
+      - name: El ZIP arranca en limpio y carga sus controladores
+        shell: pwsh
+        run: |
+          $zip = Get-ChildItem dist\*.zip | Select-Object -First 1
+          $clean = Join-Path $env:RUNNER_TEMP 'limpio'
+          Expand-Archive $zip.FullName -DestinationPath $clean
+          # Sin MSYS2 en el PATH: solo lo que trae el ZIP y Windows.
+          $env:PATH = 'C:\Windows\System32;C:\Windows'
+          $out = Join-Path $env:RUNNER_TEMP 'check.txt'
+          $p = Start-Process (Join-Path $clean 'TetherStudio\TetherStudio.exe') -ArgumentList '--check-drivers' `
+                 -Wait -PassThru -NoNewWindow -RedirectStandardOutput $out
+          Get-Content $out
+          if ($p.ExitCode -ne 0) { throw "La app del ZIP no cargó sus controladores (código $($p.ExitCode))" }
+          if (-not (Test-Path (Join-Path $clean 'TetherStudio\zadig.exe'))) { throw 'Falta zadig.exe en el ZIP' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TetherStudio-windows
+          path: dist/*.zip

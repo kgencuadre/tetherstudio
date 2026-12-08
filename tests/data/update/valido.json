@@ -1,0 +1,16 @@
+{
+  "tag_name": "v1.2",
+  "name": "TetherStudio 1.2",
+  "draft": false,
+  "prerelease": false,
+  "html_url": "https://github.com/kgencuadre/tethersession-releases/releases/tag/v1.2",
+  "body": "Mejoras.",
+  "assets": [
+    {"name": "TetherStudio-1.2-macos.zip", "size": 1000,
+     "browser_download_url": "https://github.com/kgencuadre/tethersession-releases/releases/download/v1.2/TetherStudio-1.2-macos.zip",
+     "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},
+    {"name": "TetherStudio-1.2-win64.zip", "size": 52428800,
+     "browser_download_url": "https://github.com/kgencuadre/tethersession-releases/releases/download/v1.2/TetherStudio-1.2-win64.zip",
+     "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+  ]
+}

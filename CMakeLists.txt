@@ -1,0 +1,58 @@
+cmake_minimum_required(VERSION 3.25)
+project(TetherStudio VERSION 1.1.0 LANGUAGES C CXX)
+# Windows: recursos del .exe (icono y manifiesto, packaging/windows/tetherstudio.rc).
+if(WIN32)
+    enable_language(RC)
+endif()
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+set(CMAKE_AUTOMOC ON)
+
+option(TETHERSTUDIO_WERROR "Tratar los avisos como errores" OFF)
+option(TETHERSTUDIO_COVERAGE "Instrumentar para cobertura (clang)" OFF)
+option(TETHERSTUDIO_SANITIZE "AddressSanitizer + UBSan" OFF)
+option(TETHERSTUDIO_BUNDLE "Construir TetherStudio.app (macOS) para empaquetar" OFF)
+option(TETHERSTUDIO_DEV "Canal de desarrollo: ajustes, registro y sesiones aparte" OFF)
+
+find_package(PkgConfig REQUIRED)
+# libgphoto2 (LGPL-2.1+): siempre enlace dinámico. Ver docs/CLEAN-ROOM.md.
+pkg_check_modules(GPHOTO2 REQUIRED IMPORTED_TARGET libgphoto2>=2.5.27)
+pkg_check_modules(LIBEXIF REQUIRED IMPORTED_TARGET libexif>=0.6.22)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Concurrent Network HttpServer Test Qml Quick QuickControls2)
+qt_policy(SET QTP0001 NEW)
+qt_policy(SET QTP0004 NEW)
+
+function(tetherstudio_warnings target)
+    target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic -Wshadow -Wconversion)
+    if(TETHERSTUDIO_WERROR)
+        target_compile_options(${target} PRIVATE -Werror)
+    endif()
+    if(TETHERSTUDIO_COVERAGE)
+        target_compile_options(${target} PRIVATE -fprofile-instr-generate -fcoverage-mapping)
+        target_link_options(${target} PRIVATE -fprofile-instr-generate)
+    endif()
+    if(TETHERSTUDIO_SANITIZE)
+        target_compile_options(${target} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+        target_link_options(${target} PRIVATE -fsanitize=address,undefined)
+    endif()
+endfunction()
+
+if(WIN32)
+    # windows.h sin las macros min/max (chocan con std::min/std::max) ni lo que no se usa.
+    add_compile_definitions(NOMINMAX WIN32_LEAN_AND_MEAN UNICODE _UNICODE)
+endif()
+
+enable_testing()
+
+add_subdirectory(third_party/qrcodegen)
+add_subdirectory(src/core)
+add_subdirectory(src/app)
+add_subdirectory(tools/tetherstudio-probe)
+add_subdirectory(tools/tetherstudio-icon)
+add_subdirectory(tools/tetherstudio-discover)
+if(EXISTS ${CMAKE_SOURCE_DIR}/tools/tetherstudio-demo/CMakeLists.txt)
+    add_subdirectory(tools/tetherstudio-demo)
+endif()
+add_subdirectory(tests)

@@ -1,0 +1,17 @@
+# TetherStudio: permite usar la cámara por USB sin ser root.
+# Instalar (una vez):
+#   sudo cp 60-tetherstudio.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload && sudo udevadm trigger
+# y volver a conectar la cámara. «uaccess» da acceso al usuario con sesión activa.
+ACTION!="add|bind", GOTO="tetherstudio_end"
+SUBSYSTEM!="usb", GOTO="tetherstudio_end"
+ENV{DEVTYPE}!="usb_device", GOTO="tetherstudio_end"
+
+# Cámaras PTP (clase de imagen 06/01/01), como las Sony Alpha en «PC Remote».
+ENV{ID_USB_INTERFACES}=="*:060101:*", TAG+="uaccess", ENV{ID_GPHOTO2}="1"
+
+# Modelos probados, por si alguno no anuncia la clase PTP:
+# 054c:0d2b ILCE-7C · 054c:0ccc ILCE-7RM4 · 054c:0d9f ILCE-7RM4A (lista de libgphoto2)
+ATTR{idVendor}=="054c", ATTR{idProduct}=="0d2b|0ccc|0d9f", TAG+="uaccess", ENV{ID_GPHOTO2}="1"
+
+LABEL="tetherstudio_end"

@@ -1,0 +1,38 @@
+TetherStudio: cómo preparar una cámara para usarla por USB en Windows
+=====================================================================
+
+Por Wi-Fi no hace falta nada de esto.
+
+Para que TetherStudio vea una cámara por USB, Windows tiene que usar el
+controlador WinUSB con ella. Se hace UNA sola vez por cámara y por PC, con
+Zadig (zadig.exe, en esta misma carpeta).
+
+Ojo: mientras la cámara use WinUSB, los programas de Sony (por ejemplo
+Imaging Edge) no podrán usarla por USB en este PC. Por Wi-Fi siguen igual.
+
+Pasos
+-----
+1. Enciende la cámara y ponla en modo «PC remoto»
+   (Menú > Red o Conexión USB > «PC remoto»).
+2. Conéctala al PC con el cable USB.
+3. Abre zadig.exe. Windows pedirá permiso de administrador: acepta.
+4. En el menú «Options», marca «List All Devices».
+5. En la lista de arriba, elige la cámara (por ejemplo «ILCE-7C»).
+   Revisa que en «USB ID» el primer número sea 054C: es el de Sony.
+6. En el cuadro de la derecha de la flecha verde, elige «WinUSB».
+7. Pulsa «Replace Driver» (o «Install Driver») y espera a que termine.
+   Puede tardar uno o dos minutos.
+8. Abre TetherStudio. La cámara debería conectarse.
+
+Si quieres volver al controlador de antes
+-----------------------------------------
+1. Con la cámara conectada en «PC remoto», abre el Administrador de
+   dispositivos de Windows.
+2. Busca la cámara (suele estar en «Universal Serial Bus devices»).
+3. Clic derecho > «Desinstalar el dispositivo», marca «Intentar quitar el
+   controlador» y acepta.
+4. Desconecta y vuelve a conectar la cámara.
+
+Zadig es software libre (GPL-3.0) de Pete Batard / Akeo Consulting. Se
+incluye sin cambios. Su código fuente: https://github.com/pbatard/libwdi
+La licencia está en licencias\Zadig-GPL-3.0.txt.
