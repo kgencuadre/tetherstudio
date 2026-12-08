@@ -207,7 +207,7 @@ Versión **1.1.0**. El proyecto está en desarrollo activo.
 
 ## Compilar desde el código
 
-Necesitas CMake 3.25+, un compilador con C++23 (GCC 13+, Clang o MinGW), Qt 6.5+
+Necesitas CMake 3.25+, un compilador con C++23 (GCC 13+, Clang o MinGW), Qt 6.12+
 (incluidos Qt HttpServer y Qt WebSockets), libgphoto2 2.5.27+ y libexif.
 
 ```bash

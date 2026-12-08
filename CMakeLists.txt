@@ -20,7 +20,7 @@ find_package(PkgConfig REQUIRED)
 # libgphoto2 (LGPL-2.1+): siempre enlace dinámico. Ver docs/CLEAN-ROOM.md.
 pkg_check_modules(GPHOTO2 REQUIRED IMPORTED_TARGET libgphoto2>=2.5.27)
 pkg_check_modules(LIBEXIF REQUIRED IMPORTED_TARGET libexif>=0.6.22)
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Concurrent Network HttpServer Test Qml Quick QuickControls2)
+find_package(Qt6 6.12 REQUIRED COMPONENTS Core Gui Concurrent Network HttpServer Test Qml Quick QuickControls2)
 qt_policy(SET QTP0001 NEW)
 qt_policy(SET QTP0004 NEW)
 

@@ -36,10 +36,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ninja-build pkg-config libgphoto2-dev libexif-dev \
             libgl1-mesa-dev libxkbcommon-dev libfuse2 file
-      - name: Qt 6.8
+      - name: Qt 6.12
         uses: jurplel/install-qt-action@v4
         with:
-          version: '6.8.*'
+          version: '6.12.*'
           modules: 'qtimageformats qthttpserver qtwebsockets'
           cache: true
       - name: Compilar

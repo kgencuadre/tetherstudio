@@ -9,8 +9,8 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 [ -f "$ROOT/CMakeLists.txt" ] || ROOT="$(cd "$ROOT/../.." && pwd)"   # también sirve desde packaging/linux
 BUILD="$ROOT/build-linux"
 PREFIX="${PREFIX:-$HOME/.local}"
-QT_VERSION="${QT_VERSION:-6.8.3}"
-QT_MIN="6.5"
+QT_VERSION="${QT_VERSION:-6.12.1}"
+QT_MIN="6.12"
 SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
 
 say() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }

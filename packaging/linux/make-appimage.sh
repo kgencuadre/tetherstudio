@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Construye dist/TetherStudio-<versión>-x86_64.AppImage en Linux (probado en CI con
-# Ubuntu 24.04). Necesita: Qt 6.5+ (qmake6 en PATH), libgphoto2-dev, libexif-dev,
+# Ubuntu 24.04). Necesita: Qt 6.12+ (qmake6 en PATH), libgphoto2-dev, libexif-dev,
 # cmake, ninja, y linuxdeploy + linuxdeploy-plugin-qt (se descargan si faltan).
 #
 # Los controladores de libgphoto2 (ptp2, usb1, ptpip) viajan dentro, en
