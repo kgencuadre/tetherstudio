@@ -39,7 +39,12 @@ for pkg in libgphoto2-6t64 libgphoto2-6 libexif12 libusb-1.0-0; do
     [ -f "/usr/share/doc/$pkg/copyright" ] && cp "/usr/share/doc/$pkg/copyright" \
         "$APPDIR/usr/share/doc/tetherstudio/$pkg.copyright"
 done
-"$ROOT/packaging/copy-gphoto2-locale.sh" /usr/share/locale "$APPDIR/usr/share/locale"
+# Ubuntu guarda las traducciones aparte (language-pack-es). Si no están, el paquete se
+# hace igual: solo quedan en inglés los mensajes propios de libgphoto2.
+LOCALE_SRC=/usr/share/locale
+[ -f "$LOCALE_SRC/es/LC_MESSAGES/libgphoto2-6.mo" ] || LOCALE_SRC=/usr/share/locale-langpack
+"$ROOT/packaging/copy-gphoto2-locale.sh" "$LOCALE_SRC" "$APPDIR/usr/share/locale" ||
+    echo "AVISO: el AppImage va sin las traducciones de libgphoto2"
 cp "$ROOT/packaging/linux/60-tetherstudio.rules" "$APPDIR/usr/share/doc/tetherstudio/"
 
 mkdir -p "$TOOLS"

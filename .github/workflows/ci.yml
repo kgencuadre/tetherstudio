@@ -34,7 +34,7 @@ jobs:
       - name: Dependencias del sistema
         run: |
           sudo apt-get update
-          sudo apt-get install -y ninja-build pkg-config libgphoto2-dev libgphoto2-l10n libexif-dev \
+          sudo apt-get install -y ninja-build pkg-config libgphoto2-dev libgphoto2-l10n language-pack-es-base libexif-dev \
             libgl1-mesa-dev libxkbcommon-dev libfuse2 file
       - name: Qt 6.12
         uses: jurplel/install-qt-action@v4
