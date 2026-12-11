@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Construye dist-windows/TetherStudio-<versión>-windows-x64.zip DESDE macOS (o Linux),
+# Construye dist-windows/ReveluzCapture-<versión>-win64.zip DESDE macOS (o Linux),
 # sin Windows: compilación cruzada con MinGW-w64 y los paquetes de MSYS2 UCRT64.
 #
 # Variables (con valores por defecto para la Mac del estudio):
@@ -26,7 +26,7 @@ fi
 PREFIX="$TETHERSTUDIO_WIN_SYSROOT/ucrt64"
 BUILD="$ROOT/build-wincross"
 DIST="$ROOT/dist-windows"
-APP="$DIST/TetherStudio"
+APP="$DIST/ReveluzCapture"
 OBJDUMP="$TETHERSTUDIO_MINGW_BIN/x86_64-w64-mingw32-objdump"
 
 [ -d "$PREFIX/lib/cmake/Qt6" ] || { echo "No están los paquetes de MSYS2 en $PREFIX" >&2; exit 1; }
@@ -101,8 +101,9 @@ else
 fi
 
 echo "== ZIP"
-ZIP="$DIST/TetherStudio-$VERSION-windows-x64.zip"
-(cd "$DIST" && zip -qr -9 "$(basename "$ZIP")" TetherStudio)
+# MIG-01: la 0.6.x solo ve ZIP que terminan en -win64.zip y busca TetherStudio.exe dentro.
+ZIP="$DIST/ReveluzCapture-$VERSION-win64.zip"
+(cd "$DIST" && zip -qr -9 "$(basename "$ZIP")" ReveluzCapture)
 du -sh "$APP" | sed 's/^/   carpeta: /'
 ls -lh "$ZIP" | awk '{print "   zip: " $5}'
 echo "Listo: $ZIP"

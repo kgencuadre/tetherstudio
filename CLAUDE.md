@@ -1,4 +1,11 @@
-# TetherStudio — reglas para agentes
+# Reveluz Capture — reglas para agentes
+
+**Nombre**: la app se llama **Reveluz Capture** (antes TetherStudio), de la familia Reveluz
+(Reveluz Raw, Reveluz Portrait). Los identificadores internos siguen siendo `tetherstudio` a
+propósito (ajustes, carpeta de sesiones, perfiles, formatos, id del paquete, enlace con el
+móvil): cambiarlos haría perder datos. Los textos nuevos que vea el usuario usan el nombre nuevo.
+En Windows el ejecutable sigue siendo `TetherStudio.exe` y el ZIP termina en `-win64.zip`
+(MIG-01): la 0.6.x solo actualiza con ese nombre. Lo vigila `tst_update`.
 
 App de tethering para estudios con cámaras Sony Alpha, construida sobre
 **libgphoto2** y **Qt 6 / C++23**. El plan vigente está en

@@ -15,7 +15,7 @@ IconButton {
     FileDialog {
         id: importDialog
         title: qsTr("Importar un perfil")
-        nameFilters: [qsTr("Perfiles de TetherStudio (*.tetherprofile)")]
+        nameFilters: [qsTr("Perfiles de Reveluz Capture (*.tetherprofile)")]
         onAccepted: App.importProfile(selectedFile.toString())
     }
     FileDialog {
@@ -23,7 +23,7 @@ IconButton {
         title: qsTr("Exportar este perfil")
         fileMode: FileDialog.SaveFile
         defaultSuffix: "tetherprofile"
-        nameFilters: [qsTr("Perfiles de TetherStudio (*.tetherprofile)")]
+        nameFilters: [qsTr("Perfiles de Reveluz Capture (*.tetherprofile)")]
         onAccepted: App.exportProfile(selectedFile.toString())
     }
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Construye dist/TetherStudio.app y dist/TetherStudio-<versión>-macos-<arq>.dmg.
+# Construye dist/Reveluz Capture.app y dist/ReveluzCapture-<versión>-macos-<arq>.dmg.
 #
 # Todo lo que la app necesita va dentro del paquete: Qt, libgphoto2 con sus
 # controladores (ptp2 para la cámara, usb1 y ptpip para el puerto), libexif,
@@ -38,17 +38,17 @@ cmake --build "$BUILD" --target tetherstudio
 
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$BUILD/Info.plist")"
 ARCH="$(uname -m)"
-APP="$DIST/TetherStudio.app"
+APP="$DIST/Reveluz Capture.app"
 rm -rf "$DIST"
 mkdir -p "$DIST"
-cp -R "$BUILD/bin/TetherStudio.app" "$APP"
+cp -R "$BUILD/bin/ReveluzCapture.app" "$APP"
 
 echo "== Controladores de libgphoto2"
 CAMLIBS="$(pkg-config --variable=driverdir libgphoto2)"
 IOLIBS="$(pkg-config --variable=driverdir libgphoto2_port)"
 DRIVERS="$APP/Contents/PlugIns/libgphoto2"
 mkdir -p "$DRIVERS/camlibs" "$DRIVERS/iolibs"
-# Solo lo que usa TetherStudio: PTP (Sony y demás) por USB y, para la F5, por red.
+# Solo lo que usa Reveluz Capture: PTP (Sony y demás) por USB y, para la F5, por red.
 cp "$CAMLIBS/ptp2.so" "$DRIVERS/camlibs/"
 cp "$IOLIBS/usb1.so" "$IOLIBS/ptpip.so" "$DRIVERS/iolibs/"
 chmod u+w "$DRIVERS"/*/*.so
@@ -97,7 +97,7 @@ while IFS= read -r -d '' plugin; do
 done < <(find "$APP/Contents/PlugIns" "$APP/Contents/Resources/qml" -name '*.dylib' -print0)
 # Enlaces que apuntaban a lo borrado.
 find "$APP/Contents" -type l ! -exec test -e {} \; -delete
-EXE="$APP/Contents/MacOS/TetherStudio"
+EXE="$APP/Contents/MacOS/ReveluzCapture"
 for rpath in $(otool -l "$EXE" | awk '/LC_RPATH/{r=1} r && $1=="path"{print $2; r=0}' | grep -E "^($FUERA)" || true); do
     install_name_tool -delete_rpath "$rpath" "$EXE"
 done
@@ -169,12 +169,12 @@ codesign --verify --deep --strict "$APP"
 echo "  correcto"
 
 echo "== Imagen de disco"
-DMG="$DIST/TetherStudio-$VERSION-macos-$ARCH.dmg"
+DMG="$DIST/ReveluzCapture-$VERSION-macos-$ARCH.dmg"
 STAGE="$DIST/dmg"
 mkdir -p "$STAGE"
 cp -R "$APP" "$STAGE/"
 ln -s /Applications "$STAGE/Aplicaciones"
-hdiutil create -quiet -volname "TetherStudio $VERSION" -srcfolder "$STAGE" -ov -format UDZO "$DMG" >/dev/null
+hdiutil create -quiet -volname "Reveluz Capture $VERSION" -srcfolder "$STAGE" -ov -format UDZO "$DMG" >/dev/null
 rm -rf "$STAGE"
 du -sh "$APP" "$DMG"
 echo "Listo: $DMG"

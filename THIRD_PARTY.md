@@ -1,8 +1,8 @@
 # Componentes de terceros
 
-TetherStudio usa estos componentes sin modificarlos. Las bibliotecas LGPL se
+Reveluz Capture usa estos componentes sin modificarlos. Las bibliotecas LGPL se
 enlazan de forma dinámica y van como archivos separados dentro del paquete:
-- macOS: `TetherStudio.app/Contents/Frameworks` y `Contents/PlugIns/libgphoto2`.
+- macOS: `Reveluz Capture.app/Contents/Frameworks` y `Contents/PlugIns/libgphoto2`.
 - Linux: `usr/lib` dentro del AppImage.
 - Windows: la carpeta de `TetherStudio.exe` y `libgphoto2\camlibs` / `libgphoto2\iolibs`.
 
@@ -20,7 +20,7 @@ Se pueden sustituir por otra versión compatible reemplazando el archivo.
 | libjpeg-turbo | JPEG en Qt; en Windows también en libgphoto2 | IJG / BSD-3-Clause / Zlib | https://libjpeg-turbo.org |
 | qrcodegen 1.8.0 (Nayuki), copiada en `third_party/qrcodegen` | QR «Conectar un móvil» | MIT | https://github.com/nayuki/QR-Code-generator |
 | Qt 6 (Core, Gui, Concurrent, Qml, Quick, Quick Controls 2, Dialogs, Svg y los módulos que estos usan: Network, WebSockets, OpenGL, Sql, Widgets, DBus, Multimedia, Labs; y sus complementos de plataforma, iconos e imágenes) | Interfaz | LGPL-3.0 | https://download.qt.io/official_releases/qt/ |
-| Qt HttpServer | Servicio entre puestos y conexión del móvil | GPL-3.0 (compatible con la licencia de TetherStudio) | https://download.qt.io/official_releases/qt/ |
+| Qt HttpServer | Servicio entre puestos y conexión del móvil | GPL-3.0 (compatible con la licencia de Reveluz Capture) | https://download.qt.io/official_releases/qt/ |
 
 Qt lleva además sus propios componentes de terceros; la lista completa está en
 https://doc.qt.io/qt-6/licenses-used-in-qt.html.
@@ -58,7 +58,7 @@ funcione desde macOS 14.4.
 
 | Componente | Uso | Licencia | Código fuente |
 |---|---|---|---|
-| Zadig 2.9 (`zadig.exe`) | Instalar el controlador WinUSB para usar una cámara por USB. Es un programa aparte: TetherStudio no lo enlaza ni lo modifica. | GPL-3.0 (`licencias\Zadig-GPL-3.0.txt`) | https://github.com/pbatard/libwdi |
+| Zadig 2.9 (`zadig.exe`) | Instalar el controlador WinUSB para usar una cámara por USB. Es un programa aparte: Reveluz Capture no lo enlaza ni lo modifica. | GPL-3.0 (`licencias\Zadig-GPL-3.0.txt`) | https://github.com/pbatard/libwdi |
 | Bibliotecas de MinGW-w64 de MSYS2 (libstdc++, libgcc, winpthreads) | Ejecución del programa | GPL-3.0 con la excepción de biblioteca de GCC / MIT y BSD | https://www.msys2.org |
 
 En Windows, cada biblioteca de MSYS2 lleva su licencia en `licencias\`.
@@ -76,7 +76,7 @@ separado.
 
 ## Textos de licencia en el paquete
 
-- macOS: `TetherStudio.app/Contents/Resources/licenses/`. Incluye LGPL-2.1, que
+- macOS: `Reveluz Capture.app/Contents/Resources/licenses/`. Incluye LGPL-2.1, que
   vale para libgphoto2, libexif y libusb; las OFL y la licencia de libjpeg-turbo.
 - Linux: `usr/share/doc/tetherstudio/` dentro del AppImage, con los archivos
   `copyright` de Debian de cada biblioteca.

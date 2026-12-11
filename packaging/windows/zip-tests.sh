@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Construye dist-windows/TetherStudio-<versión>-windows-pruebas.zip DESDE macOS: las
+# Construye dist-windows/ReveluzCapture-<versión>-windows-pruebas.zip DESDE macOS: las
 # pruebas tst_*.exe compiladas para Windows, con las DLL, complementos y módulos QML
 # del ZIP de la app, sus datos y pruebas.cmd, que las corre una a una y guarda
 # resultado.txt. Sirve para probar en un puesto real sin CI.
 #
-# Necesita la carpeta dist-windows/TetherStudio de cross-zip.sh (la hace si falta).
+# Necesita la carpeta dist-windows/ReveluzCapture de cross-zip.sh (la hace si falta).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 BUILD="$ROOT/build-wincross"
 DIST="$ROOT/dist-windows"
-APP="$DIST/TetherStudio"
-OUT="$DIST/TetherStudio-pruebas"
+APP="$DIST/ReveluzCapture"
+OUT="$DIST/ReveluzCapture-pruebas"
 
 [ -x "$APP/TetherStudio.exe" ] || "$ROOT/packaging/windows/cross-zip.sh"
 # Las mismas variables que dejó cross-zip.sh (sysroot y MinGW).
@@ -44,11 +44,11 @@ python3 -I "$ROOT/packaging/windows/collect-dlls.py" "$OUT" "$PREFIX/bin" "$OBJD
 echo "== pruebas.cmd"
 {
     printf '@echo off\r\n'
-    printf 'rem Corre las pruebas de TetherStudio y guarda resultado.txt en esta carpeta.\r\n'
+    printf 'rem Corre las pruebas de Reveluz Capture y guarda resultado.txt en esta carpeta.\r\n'
     printf 'cd /d "%%~dp0"\r\n'
     printf 'set QT_QPA_PLATFORM=offscreen\r\n'
     printf 'set FALLOS=0\r\n'
-    printf 'echo Pruebas de TetherStudio %%DATE%% %%TIME%% > resultado.txt\r\n'
+    printf 'echo Pruebas de Reveluz Capture %%DATE%% %%TIME%% > resultado.txt\r\n'
     for t in "${TESTS[@]}"; do
         printf 'echo == %s\r\n' "$t"
         printf 'echo == %s >> resultado.txt\r\n' "$t"
@@ -64,7 +64,7 @@ echo "== pruebas.cmd"
 
 echo "== ZIP"
 VERSION="$(sed -n 's/^project(TetherStudio VERSION \([0-9.]*\).*/\1/p' "$ROOT/CMakeLists.txt")"
-ZIP="$DIST/TetherStudio-$VERSION-windows-pruebas.zip"
+ZIP="$DIST/ReveluzCapture-$VERSION-windows-pruebas.zip"
 rm -f "$ZIP"
 (cd "$DIST" && zip -qr -9 "$(basename "$ZIP")" "$(basename "$OUT")")
 ls -lh "$ZIP" | awk '{print "   zip: " $5}'

@@ -164,7 +164,7 @@ if(APPLE AND TETHERSTUDIO_BUNDLE)
     configure_file(${CMAKE_SOURCE_DIR}/packaging/macos/Info.plist.in ${CMAKE_BINARY_DIR}/Info.plist @ONLY)
     set_target_properties(tetherstudio PROPERTIES
         MACOSX_BUNDLE TRUE
-        OUTPUT_NAME TetherStudio
+        OUTPUT_NAME ReveluzCapture
         MACOSX_BUNDLE_INFO_PLIST ${CMAKE_BINARY_DIR}/Info.plist)
 endif()
 

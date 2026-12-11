@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=TetherStudio
+Name=Reveluz Capture
 GenericName=Tethering para estudios
 Comment=Fotos de la cámara directamente a la sesión del cliente
-Exec=TetherStudio
+Exec=ReveluzCapture
 Icon=tetherstudio
 Categories=Graphics;Photography;
 Terminal=false

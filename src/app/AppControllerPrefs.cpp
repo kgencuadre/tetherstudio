@@ -201,11 +201,11 @@ void AppController::setFollowLatest(bool follow) {
 }
 
 QString AppController::studioTitle() const {
-    // Con perfil, su nombre; sin perfil, el título del equipo o «TetherStudio by Kg.Encuadre».
+    // Con perfil, su nombre; sin perfil, el título del equipo o «Reveluz Capture by Kg.Encuadre».
     if (const auto p = profiles_->active()) return p->name;
     const QString own = settings_->value(kKeyTitle).toString().trimmed();
     return own.isEmpty() || own == QLatin1String("Estudio")
-               ? QStringLiteral("TetherStudio by Kg.Encuadre")
+               ? QStringLiteral("Reveluz Capture by Kg.Encuadre")
                : own;
 }
 
@@ -218,7 +218,7 @@ void AppController::setStudioTitle(const QString& title) {
 
 QString AppController::defaultSessionsRoot() {
     return QStandardPaths::writableLocation(QStandardPaths::PicturesLocation) + QLatin1Char('/') +
-           QString::fromLatin1(channel::kAppName);
+           QString::fromLatin1(channel::kSessionsFolder);
 }
 
 QString AppController::sessionsRoot() const {

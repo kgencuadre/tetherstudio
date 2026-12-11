@@ -68,7 +68,7 @@ const char* signalName(int sig) {
     }
 }
 
-constexpr const char* kHeader = "TetherStudio se cerró por un fallo.\n";
+constexpr const char* kHeader = "Reveluz Capture se cerró por un fallo.\n";
 
 #if defined(Q_OS_UNIX)
 

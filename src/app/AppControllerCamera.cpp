@@ -118,7 +118,7 @@ bool AppController::zadigAvailable() const { return QFileInfo::exists(zadigPath(
 
 bool AppController::openZadig() {
     if (!zadigAvailable()) {
-        setMessage(QStringLiteral("No se encuentra Zadig junto a TetherStudio"),
+        setMessage(QStringLiteral("No se encuentra Zadig junto a Reveluz Capture"),
                    QStringLiteral(
                        "Vuelve a descomprimir el ZIP completo; zadig.exe va en la misma carpeta."));
         return false;

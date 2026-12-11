@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Construye dist/TetherStudio-<versión>-windows-x64.zip. Se ejecuta en MSYS2 (UCRT64)
+# Construye dist/ReveluzCapture-<versión>-win64.zip. Se ejecuta en MSYS2 (UCRT64)
 # con Qt 6, libgphoto2, libexif, cmake, ninja y pkgconf de MSYS2 (ver la CI).
 #
 # Todo va en una carpeta junto a TetherStudio.exe: Qt, libgphoto2 con sus
@@ -14,7 +14,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 BUILD="$ROOT/build-windows"
 DIST="$ROOT/dist"
-APP="$DIST/TetherStudio"
+APP="$DIST/ReveluzCapture"
 PREFIX="${MINGW_PREFIX:-/ucrt64}"
 
 echo "== Compilación Release"
@@ -28,7 +28,7 @@ cp "$BUILD/bin/TetherStudio.exe" "$BUILD/bin/tetherstudio-probe.exe" "$APP/"
 cp "$ROOT/packaging/windows/qt.conf" "$APP/"
 
 echo "== Controladores de libgphoto2"
-# Solo lo que usa TetherStudio: PTP (Sony y demás) por USB y por red.
+# Solo lo que usa Reveluz Capture: PTP (Sony y demás) por USB y por red.
 pick() {  # pick <carpeta> <nombre>: el módulo, sea .dll o .so
     for ext in dll so; do
         if [ -f "$1/$2.$ext" ]; then echo "$1/$2.$ext"; return; fi
@@ -89,7 +89,8 @@ else
 fi
 
 echo "== ZIP"
-ZIP="$DIST/TetherStudio-$VERSION-windows-x64.zip"
+# MIG-01: la 0.6.x solo ve ZIP que terminan en -win64.zip y busca TetherStudio.exe dentro.
+ZIP="$DIST/ReveluzCapture-$VERSION-win64.zip"
 rm -f "$ZIP"
-(cd "$DIST" && 7z a -tzip -mx=7 "$(basename "$ZIP")" TetherStudio >/dev/null)
+(cd "$DIST" && 7z a -tzip -mx=7 "$(basename "$ZIP")" ReveluzCapture >/dev/null)
 echo "Listo: $ZIP"

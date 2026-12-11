@@ -11,7 +11,7 @@ ApplicationWindow {
     minimumWidth: 1024
     minimumHeight: 680
     visible: true
-    title: App.sessionOpen ? App.sessionName + " · TetherStudio" : "TetherStudio"
+    title: App.sessionOpen ? App.sessionName + " · Reveluz Capture" : "Reveluz Capture"
     color: Theme.bg
     font.family: Theme.ui
 

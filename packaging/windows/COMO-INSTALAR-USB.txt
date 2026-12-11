@@ -1,9 +1,9 @@
-TetherStudio: cómo preparar una cámara para usarla por USB en Windows
+Reveluz Capture: cómo preparar una cámara para usarla por USB en Windows
 =====================================================================
 
 Por Wi-Fi no hace falta nada de esto.
 
-Para que TetherStudio vea una cámara por USB, Windows tiene que usar el
+Para que Reveluz Capture vea una cámara por USB, Windows tiene que usar el
 controlador WinUSB con ella. Se hace UNA sola vez por cámara y por PC, con
 Zadig (zadig.exe, en esta misma carpeta).
 
@@ -22,7 +22,7 @@ Pasos
 6. En el cuadro de la derecha de la flecha verde, elige «WinUSB».
 7. Pulsa «Replace Driver» (o «Install Driver») y espera a que termine.
    Puede tardar uno o dos minutos.
-8. Abre TetherStudio. La cámara debería conectarse.
+8. Abre Reveluz Capture. La cámara debería conectarse.
 
 Si quieres volver al controlador de antes
 -----------------------------------------

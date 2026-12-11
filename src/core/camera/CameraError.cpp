@@ -38,12 +38,12 @@ QString hintFor(CameraError::Kind kind) {
             return QStringLiteral(
                 "Otra app tiene la cámara o Windows no usa el controlador WinUSB para ella. Cierra "
                 "Imaging Edge u otras apps de fotos; si sigue, abre zadig.exe en la carpeta de "
-                "TetherStudio y sigue COMO-INSTALAR-USB.txt.");
+                "Reveluz Capture y sigue COMO-INSTALAR-USB.txt.");
 #else
             return QStringLiteral(
                 "Otra app tiene la cámara (gvfs o un gestor de fotos) o falta permiso: cierra "
                 "esa app o instala la regla udev 60-tetherstudio.rules que viene con "
-                "TetherStudio.");
+                "Reveluz Capture.");
 #endif
         case CameraError::Kind::Busy:
             return QStringLiteral("La cámara está ocupada. Espera un momento.");

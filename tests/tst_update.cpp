@@ -14,6 +14,12 @@ QByteArray recorded(const QString& name) {
     return f.readAll();
 }
 
+QString projectFile(const QString& relative) {
+    QFile f(QStringLiteral(TETHERSTUDIO_TEST_DATA "/../../") + relative);
+    if (!f.open(QIODevice::ReadOnly)) qFatal("falta %s", qPrintable(f.fileName()));
+    return QString::fromUtf8(f.readAll());
+}
+
 }  // namespace
 
 class TstUpdate : public QObject {
@@ -170,6 +176,23 @@ private slots:
         QVERIFY(!update::UrlPolicy::redirect(from, "https://evil.example/A-win64.zip"));
         QVERIFY(!update::UrlPolicy::redirect(from, "http://objects.githubusercontent.com/a"));
         QVERIFY(update::UrlPolicy::isAllowed(update::UrlPolicy::latestRelease()));
+    }
+
+    // MIG-01: la 0.6.x solo ve un ZIP que termina en «-win64.zip» y busca «tetherstudio.exe» dentro.
+    void windowsPackageMeetsTheMigrationContract_data() {
+        QTest::addColumn<QString>("script");
+        QTest::newRow("make-zip") << "packaging/windows/make-zip.sh";
+        QTest::newRow("cross-zip") << "packaging/windows/cross-zip.sh";
+    }
+    void windowsPackageMeetsTheMigrationContract() {
+        QFETCH(QString, script);
+        const QString text = projectFile(script);
+        QVERIFY2(text.contains(QRegularExpression(R"(ZIP="\$DIST/[A-Za-z]+-\$VERSION-win64\.zip")")),
+                 "el ZIP debe llamarse <nombre>-<versión>-win64.zip");
+        QVERIFY2(text.contains(QStringLiteral("bin/TetherStudio.exe")),
+                 "el ejecutable de Windows debe seguir llamándose TetherStudio.exe");
+        const QString cmake = projectFile(QStringLiteral("src/app/CMakeLists.txt"));
+        QVERIFY(cmake.contains(QStringLiteral("WIN32_EXECUTABLE TRUE OUTPUT_NAME TetherStudio)")));
     }
 
     void printsWithoutPrefix() {

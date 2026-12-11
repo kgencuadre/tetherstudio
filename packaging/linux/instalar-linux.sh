@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# TetherStudio para Linux: instala dependencias, compila e instala solo.
+# Reveluz Capture para Linux: instala dependencias, compila e instala solo.
 # Uso:   ./instalar-linux.sh            (pide sudo para paquetes y la regla udev)
 #        PREFIX=/usr/local ./instalar-linux.sh   (otro destino; por defecto ~/.local)
 # Soporta Debian/Ubuntu (apt), Fedora (dnf) y Arch (pacman).
@@ -97,17 +97,17 @@ cmake --build "$BUILD" --target tetherstudio tetherstudio-icon
 
 say "4/5 Instalando en $PREFIX"
 mkdir -p "$PREFIX/bin" "$PREFIX/share/applications" "$PREFIX/share/icons/hicolor/512x512/apps"
-install -m755 "$BUILD/bin/tetherstudio" "$PREFIX/bin/TetherStudio"
+install -m755 "$BUILD/bin/tetherstudio" "$PREFIX/bin/ReveluzCapture"
 "$BUILD/bin/tetherstudio-icon" "$BUILD/icon" >/dev/null
 install -m644 "$BUILD/icon/tetherstudio.png" "$PREFIX/share/icons/hicolor/512x512/apps/tetherstudio.png"
-sed "s|^Exec=.*|Exec=$PREFIX/bin/TetherStudio|" "$ROOT/packaging/linux/tetherstudio.desktop" \
+sed "s|^Exec=.*|Exec=$PREFIX/bin/ReveluzCapture|" "$ROOT/packaging/linux/tetherstudio.desktop" \
   > "$PREFIX/share/applications/tetherstudio.desktop"
 if [ -n "${QTDIR:-}" ] && [ ${#CMAKE_QT[@]} -gt 0 ]; then
   # Qt descargado: el lanzador necesita encontrar sus bibliotecas.
-  mv "$PREFIX/bin/TetherStudio" "$PREFIX/bin/TetherStudio.bin"
-  printf '#!/bin/sh\nexport LD_LIBRARY_PATH="%s/lib:$LD_LIBRARY_PATH"\nexport QT_PLUGIN_PATH="%s/plugins"\nexport QML_IMPORT_PATH="%s/qml"\nexec "%s/bin/TetherStudio.bin" "$@"\n' \
-    "$QTDIR" "$QTDIR" "$QTDIR" "$PREFIX" > "$PREFIX/bin/TetherStudio"
-  chmod +x "$PREFIX/bin/TetherStudio"
+  mv "$PREFIX/bin/ReveluzCapture" "$PREFIX/bin/ReveluzCapture.bin"
+  printf '#!/bin/sh\nexport LD_LIBRARY_PATH="%s/lib:$LD_LIBRARY_PATH"\nexport QT_PLUGIN_PATH="%s/plugins"\nexport QML_IMPORT_PATH="%s/qml"\nexec "%s/bin/ReveluzCapture.bin" "$@"\n' \
+    "$QTDIR" "$QTDIR" "$QTDIR" "$PREFIX" > "$PREFIX/bin/ReveluzCapture"
+  chmod +x "$PREFIX/bin/ReveluzCapture"
 fi
 
 say "5/5 Regla udev (cámara USB sin ser root)"
@@ -116,7 +116,7 @@ $SUDO udevadm control --reload && $SUDO udevadm trigger || true
 
 cat <<MSG
 
-Listo. Ejecuta:  $PREFIX/bin/TetherStudio
+Listo. Ejecuta:  $PREFIX/bin/ReveluzCapture
 Vuelve a conectar la cámara (modo «PC Remote» / control remoto) tras instalar la regla udev.
 Si falla al abrir la cámara, cierra gvfs/otros que la monten:  gio mount -u gphoto2://  (o desmóntala en el gestor de archivos).
 MSG

@@ -29,7 +29,7 @@ ColumnLayout {
     SettingsCard {
         title: qsTr("Perfil activo")
         note: root.hasProfile ? qsTr("Los ajustes se guardan en el perfil activo.")
-                              : qsTr("Sin perfil: título «TetherStudio by Kg.Encuadre» y oro. Crea un perfil para personalizarlo.")
+                              : qsTr("Sin perfil: título «Reveluz Capture by Kg.Encuadre» y oro. Crea un perfil para personalizarlo.")
         ColumnLayout {
             Layout.fillWidth: true
             spacing: Theme.s3

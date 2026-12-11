@@ -50,14 +50,14 @@ constexpr int kMaxShownErrors = 6;
 /// La app no pudo abrir su ventana. En Windows (app sin consola) se avisa con un
 /// cuadro: si no, se cerraría sin decir nada. Siempre queda en el registro.
 void reportStartupFailure(const QStringList& errors, const QString& logPath) {
-    QString text = QStringLiteral("TetherStudio no pudo abrir su ventana.\n\n");
+    QString text = QStringLiteral("Reveluz Capture no pudo abrir su ventana.\n\n");
     text += errors.mid(0, kMaxShownErrors).join(QLatin1Char('\n'));
     if (errors.size() > kMaxShownErrors)
         text += QStringLiteral("\n(y %1 más)").arg(errors.size() - kMaxShownErrors);
     text += QStringLiteral("\n\nRegistro: %1").arg(QDir::toNativeSeparators(logPath));
     qCCritical(lcApp).noquote() << text;
 #if defined(Q_OS_WIN)
-    MessageBoxW(nullptr, reinterpret_cast<const wchar_t*>(text.utf16()), L"TetherStudio",
+    MessageBoxW(nullptr, reinterpret_cast<const wchar_t*>(text.utf16()), L"Reveluz Capture",
                 MB_OK | MB_ICONERROR);
 #endif
 }
@@ -77,7 +77,7 @@ int main(int argc, char* argv[]) {
     const QString logPath = tetherstudio::Log::install(
         QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) +
         QStringLiteral("/logs"));
-    qCInfo(lcApp) << "TetherStudio" << TETHERSTUDIO_VERSION << "arranca; registro en" << logPath;
+    qCInfo(lcApp) << "Reveluz Capture" << TETHERSTUDIO_VERSION << "arranca; registro en" << logPath;
     tetherstudio::CrashLog::install(QFileInfo(logPath).absolutePath());
     // Antes de cualquier llamada a libgphoto2: en el paquete, sus controladores van dentro.
     tetherstudio::GphotoBackend::useBundledDrivers(QCoreApplication::applicationDirPath());
@@ -163,6 +163,10 @@ int main(int argc, char* argv[]) {
         const QString note = tetherstudio::Migration::fromTetherOpen(
             legacy, current, QStandardPaths::writableLocation(QStandardPaths::PicturesLocation));
         if (!note.isEmpty()) qCInfo(lcApp).noquote() << "migración:" << note;
+        // Nombre nuevo (Reveluz Capture): la carpeta de sesiones se renombra, sin perder nada.
+        const QString renamed = tetherstudio::Migration::toReveluzCapture(
+            current, QStandardPaths::writableLocation(QStandardPaths::PicturesLocation));
+        if (!renamed.isEmpty()) qCInfo(lcApp).noquote() << "migración:" << renamed;
     }
     AppController controller(&AppController::defaultBackend, scratch.get());
     // Igual que la migración: las pruebas y el canal de desarrollo no ven las reales.

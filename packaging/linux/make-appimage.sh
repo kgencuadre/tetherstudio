@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Construye dist/TetherStudio-<versión>-x86_64.AppImage en Linux (probado en CI con
+# Construye dist/ReveluzCapture-<versión>-x86_64.AppImage en Linux (probado en CI con
 # Ubuntu 24.04). Necesita: Qt 6.12+ (qmake6 en PATH), libgphoto2-dev, libexif-dev,
 # cmake, ninja, y linuxdeploy + linuxdeploy-plugin-qt (se descargan si faltan).
 #
@@ -21,7 +21,7 @@ VERSION="$(grep -oP 'project\(TetherStudio VERSION \K[0-9.]+' "$ROOT/CMakeLists.
 
 rm -rf "$APPDIR" && mkdir -p "$APPDIR/usr/bin" "$APPDIR/usr/share/applications" \
     "$APPDIR/usr/share/icons/hicolor/512x512/apps" "$APPDIR/usr/share/doc/tetherstudio"
-cp "$BUILD/bin/tetherstudio" "$APPDIR/usr/bin/TetherStudio"
+cp "$BUILD/bin/tetherstudio" "$APPDIR/usr/bin/ReveluzCapture"
 "$BUILD/bin/tetherstudio-icon" "$BUILD/icon" >/dev/null
 cp "$BUILD/icon/tetherstudio.png" "$APPDIR/usr/share/icons/hicolor/512x512/apps/tetherstudio.png"
 cp "$ROOT/packaging/linux/tetherstudio.desktop" "$APPDIR/usr/share/applications/"
@@ -59,7 +59,7 @@ for so in "$DRIVERS"/*/*.so; do LIBS+=(--library "$so"); done
 export QML_SOURCES_PATHS="$ROOT/src/app/qml"
 export EXTRA_QT_MODULES="svg"
 export APPIMAGE_EXTRACT_AND_RUN=1
-export OUTPUT="$DIST/TetherStudio-$VERSION-x86_64.AppImage"
+export OUTPUT="$DIST/ReveluzCapture-$VERSION-x86_64.AppImage"
 mkdir -p "$DIST"
 # --library copia las dependencias de los controladores; los .so ya están en su sitio.
 "$TOOLS/linuxdeploy-x86_64.AppImage" --appdir "$APPDIR" "${LIBS[@]}" \

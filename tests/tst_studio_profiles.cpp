@@ -109,7 +109,7 @@ private slots:
     void controllerUsesTheActiveProfile() {
         QSettings s(dir_.filePath("p3.ini"), QSettings::IniFormat);
         AppController app([](const QString&) { return std::make_unique<MockBackend>(); }, &s);
-        QCOMPARE(app.studioTitle(), QString("TetherStudio by Kg.Encuadre"));  // sin perfil
+        QCOMPARE(app.studioTitle(), QString("Reveluz Capture by Kg.Encuadre"));  // sin perfil
         QCOMPARE(app.accentColor(), QColor(0xC9A24B));
         QVERIFY(!app.newProfile("Estudio Norte").isEmpty());
         QCOMPARE(app.studioTitle(), QString("Estudio Norte"));

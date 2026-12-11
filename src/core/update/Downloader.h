@@ -26,7 +26,7 @@ public:
         /// Cada dirección, también la de cada redirección, pasa por aquí.
         std::function<bool(const QUrl&)> allowed = UrlPolicy::isAllowed;
         qint64 maxBytes = 500LL * 1024 * 1024;
-        QString userAgent = QStringLiteral("TetherStudio");
+        QString userAgent = QStringLiteral("ReveluzCapture");
     };
 
     explicit Downloader(Options options, QObject* parent = nullptr);

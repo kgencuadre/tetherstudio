@@ -1,4 +1,4 @@
-# TetherStudio
+# Reveluz Capture
 
 **Tethering para estudios fotográficos.** Las fotos pasan de la cámara a la pantalla
 mientras disparas, por USB o por Wi-Fi, y la clienta puede elegir las suyas en el momento.
@@ -110,7 +110,7 @@ Los paquetes están en [Releases](https://github.com/kgencuadre/tetherstudio/rel
 
 ### macOS (Apple Silicon, macOS 14.4 o posterior)
 
-1. Abre el `.dmg` y arrastra **TetherStudio** a Aplicaciones.
+1. Abre el `.dmg` y arrastra **Reveluz Capture** a Aplicaciones.
 2. La app no está notarizada por Apple, así que la primera vez macOS la bloquea. Ve a
    **Ajustes del Sistema → Privacidad y seguridad** y pulsa **Abrir igualmente**.
 
@@ -128,11 +128,11 @@ Los paquetes están en [Releases](https://github.com/kgencuadre/tetherstudio/rel
 **AppImage** (si la versión lo incluye):
 
 ```bash
-chmod +x TetherStudio-*-x86_64.AppImage
+chmod +x ReveluzCapture-*-x86_64.AppImage
 ```
 
 ```bash
-./TetherStudio-*-x86_64.AppImage
+./ReveluzCapture-*-x86_64.AppImage
 ```
 
 Para usar la cámara por USB sin ser administrador, instala la regla
@@ -162,7 +162,7 @@ bash tetherstudio/packaging/linux/instalar-linux.sh
 1. En la cámara, activa el modo **«PC Remote»** (por USB o por Wi-Fi).
 2. Configura el tamaño de guardado en el PC en **2M** y el destino en **PC+tarjeta**:
    las fotos llegan rápido y el RAW queda en la tarjeta.
-3. Abre TetherStudio y comprueba que la cámara aparece como conectada.
+3. Abre Reveluz Capture y comprueba que la cámara aparece como conectada.
 4. Escribe el nombre de la clienta, pulsa **Iniciar** y dispara.
 
 ## Atajos de teclado
@@ -244,13 +244,13 @@ Para probar sin cámara:
 ### Contribuir
 
 Las incidencias y los cambios son bienvenidos. Antes de tocar el código de cámara lee la
-[política de sala limpia](docs/CLEAN-ROOM.md): TetherStudio es una implementación
+[política de sala limpia](docs/CLEAN-ROOM.md): Reveluz Capture es una implementación
 independiente y no se aceptan aportes basados en el SDK ni en las apps de Sony.
 
 ## Licencia
 
-TetherStudio se distribuye bajo la [GNU GPL versión 3](LICENSE). Las bibliotecas y
+Reveluz Capture se distribuye bajo la [GNU GPL versión 3](LICENSE). Las bibliotecas y
 tipografías de terceros mantienen sus licencias: ver [THIRD_PARTY.md](THIRD_PARTY.md).
 
-TetherStudio no está afiliado a Sony ni respaldado por Sony. «Sony» y «Alpha» son marcas
+Reveluz Capture no está afiliado a Sony ni respaldado por Sony. «Sony» y «Alpha» son marcas
 de sus propietarios y se mencionan solo para describir la compatibilidad.

@@ -21,7 +21,7 @@ QString AppController::exportDiagnostics(const QString& folder) {
     if (dir.isEmpty() || !QDir().mkpath(dir))
         dir = QStandardPaths::writableLocation(QStandardPaths::HomeLocation);
     QStringList lines;
-    lines << QStringLiteral("TetherStudio %1 · diagnóstico %2")
+    lines << QStringLiteral("Reveluz Capture %1 · diagnóstico %2")
                  .arg(QCoreApplication::applicationVersion(),
                       QDateTime::currentDateTime().toString(Qt::ISODate))
           << QStringLiteral("Sistema: %1 (%2)")
@@ -64,7 +64,7 @@ QString AppController::exportDiagnostics(const QString& folder) {
     }
 
     const QString path = AtomicFile::uniquePath(
-        dir, QStringLiteral("TetherStudio-diagnostico-%1.txt")
+        dir, QStringLiteral("ReveluzCapture-diagnostico-%1.txt")
                  .arg(QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd-HHmm"))));
     if (auto written = AtomicFile::write(path, lines.join(QLatin1Char('\n')).toUtf8()); !written) {
         setMessage(QStringLiteral("No se pudo guardar el diagnóstico"), written.error());

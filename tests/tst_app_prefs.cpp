@@ -167,12 +167,12 @@ private slots:
     }
 
     void defaultSessionsFolderFollowsTheChannel() {
-        const QString name =
-            TETHERSTUDIO_DEV ? QStringLiteral("TetherStudio Dev") : QStringLiteral("TetherStudio");
+        const QString name = TETHERSTUDIO_DEV ? QStringLiteral("Reveluz Capture Dev")
+                                              : QStringLiteral("Reveluz Capture");
         const QString pictures = QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);
         // Sin construir el controlador: no debe crear carpetas en las imágenes reales.
         QCOMPARE(AppController::defaultSessionsRoot(), pictures + QLatin1Char('/') + name);
-        QCOMPARE(QString::fromLatin1(channel::kAppName), name);
+        QCOMPARE(QString::fromLatin1(channel::kSessionsFolder), name);
     }
 
     void followLatestIsRemembered() {

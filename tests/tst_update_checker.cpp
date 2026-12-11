@@ -191,7 +191,7 @@ private slots:
         QVERIFY(!request.contains("authorization"));
         const QByteArray user = qgetenv("USER").toLower();
         if (!user.isEmpty()) QVERIFY(!request.contains(user));
-        QVERIFY(request.contains("user-agent: tetherstudio"));
+        QVERIFY(request.contains("user-agent: reveluzcapture"));
     }
 
     void refusesRedirectsOutsideTheAllowedHosts() {

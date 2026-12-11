@@ -68,7 +68,7 @@ private slots:
         QVERIFY(WIFSIGNALED(status));
         QCOMPARE(WTERMSIG(status), SIGABRT);
         const QByteArray report = readOnlyReport(dir.path());
-        QVERIFY2(report.startsWith("TetherStudio se cerró por un fallo.\n"), report.constData());
+        QVERIFY2(report.startsWith("Reveluz Capture se cerró por un fallo.\n"), report.constData());
         QVERIFY(report.contains("Señal: SIGABRT (abort) (6)"));
         QVERIFY(report.contains("Pila:\n"));
 #else

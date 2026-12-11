@@ -24,7 +24,7 @@ jobs:
         run: packaging/macos/make-app.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: TetherStudio-macos
+          name: ReveluzCapture-macos
           path: dist/*.dmg
 
   linux:
@@ -54,7 +54,7 @@ jobs:
         run: packaging/linux/make-appimage.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: TetherStudio-linux
+          name: ReveluzCapture-linux
           path: |
             dist/*.AppImage
             dist/60-tetherstudio.rules
@@ -111,12 +111,12 @@ jobs:
           # Sin MSYS2 en el PATH: solo lo que trae el ZIP y Windows.
           $env:PATH = 'C:\Windows\System32;C:\Windows'
           $out = Join-Path $env:RUNNER_TEMP 'check.txt'
-          $p = Start-Process (Join-Path $clean 'TetherStudio\TetherStudio.exe') -ArgumentList '--check-drivers' `
+          $p = Start-Process (Join-Path $clean 'ReveluzCapture\TetherStudio.exe') -ArgumentList '--check-drivers' `
                  -Wait -PassThru -NoNewWindow -RedirectStandardOutput $out
           Get-Content $out
           if ($p.ExitCode -ne 0) { throw "La app del ZIP no cargó sus controladores (código $($p.ExitCode))" }
-          if (-not (Test-Path (Join-Path $clean 'TetherStudio\zadig.exe'))) { throw 'Falta zadig.exe en el ZIP' }
+          if (-not (Test-Path (Join-Path $clean 'ReveluzCapture\zadig.exe'))) { throw 'Falta zadig.exe en el ZIP' }
       - uses: actions/upload-artifact@v4
         with:
-          name: TetherStudio-windows
+          name: ReveluzCapture-windows
           path: dist/*.zip

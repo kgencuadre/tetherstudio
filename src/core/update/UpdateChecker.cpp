@@ -50,7 +50,7 @@ void UpdateChecker::checkNow() {
     }
     QNetworkReply* reply =
         guardedGet(*network_, options_.latestUrl, options_.allowed,
-                   QStringLiteral("TetherStudio/%1").arg(options_.current.toString()), kMaxAnswerBytes,
+                   QStringLiteral("ReveluzCapture/%1").arg(options_.current.toString()), kMaxAnswerBytes,
                    "application/vnd.github+json");
     reply_ = reply;
     connect(reply, &QNetworkReply::finished, this, [this, reply] { finish(reply); });

@@ -35,7 +35,7 @@ Rectangle {
         }
         Text {
             Layout.fillWidth: true
-            text: qsTr("Windows la está usando con su propio controlador y TetherStudio no la ve. "
+            text: qsTr("Windows la está usando con su propio controlador y Reveluz Capture no la ve. "
                        + "Se cambia una sola vez por cámara y por PC. Por Wi-Fi no hace falta.")
             color: Theme.creamDim
             font.pixelSize: Theme.textSm
@@ -92,7 +92,7 @@ Rectangle {
         Text {
             Layout.fillWidth: true
             visible: !App.zadigAvailable
-            text: qsTr("No se encuentra zadig.exe junto a TetherStudio: vuelve a descomprimir el ZIP completo.")
+            text: qsTr("No se encuentra zadig.exe junto a Reveluz Capture: vuelve a descomprimir el ZIP completo.")
             color: Theme.warn
             font.pixelSize: Theme.textSm
             wrapMode: Text.WordWrap

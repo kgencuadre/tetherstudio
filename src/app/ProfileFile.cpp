@@ -62,10 +62,10 @@ Result<QString> import(const QByteArray& file, StudioProfiles* profiles, const Q
     QJsonParseError error{};
     const QJsonDocument doc = QJsonDocument::fromJson(file, &error);
     if (error.error != QJsonParseError::NoError || !doc.isObject())
-        return fail(QStringLiteral("No es un archivo de perfil de TetherStudio"));
+        return fail(QStringLiteral("No es un archivo de perfil de Reveluz Capture"));
     const QJsonObject root = doc.object();
     if (root.value(QStringLiteral("format")).toString() != QLatin1String(kFormat))
-        return fail(QStringLiteral("No es un archivo de perfil de TetherStudio"));
+        return fail(QStringLiteral("No es un archivo de perfil de Reveluz Capture"));
     const int version = root.value(QStringLiteral("version")).toInt(-1);
     if (version > kVersion)
         return fail(QStringLiteral("El perfil es de una versión más nueva de la app"));
