@@ -196,7 +196,7 @@ de datos ni nube.
 
 ## Estado y limitaciones
 
-Versión **1.1.0**. El proyecto está en desarrollo activo.
+Versión **1.1.1**. El proyecto está en desarrollo activo.
 
 - La actualización automática no está terminada: las versiones nuevas se descargan a mano.
 - En el visor, deslizar con el dedo todavía no cambia de foto.

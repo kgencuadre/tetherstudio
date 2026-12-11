@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(TetherStudio VERSION 1.1.0 LANGUAGES C CXX)
+project(TetherStudio VERSION 1.1.1 LANGUAGES C CXX)
 # Windows: recursos del .exe (icono y manifiesto, packaging/windows/tetherstudio.rc).
 if(WIN32)
     enable_language(RC)
