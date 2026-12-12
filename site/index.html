@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reveluz Capture — Tethering para estudios fotográficos</title>
+<meta name="description" content="Las fotos pasan de la cámara a la pantalla mientras disparas, por USB o Wi-Fi, y la clienta elige las suyas al momento. Software libre para macOS, Windows y Linux.">
+<meta property="og:title" content="Reveluz Capture">
+<meta property="og:description" content="Tethering para estudios fotográficos con cámaras Sony Alpha.">
+<meta property="og:image" content="img/seleccion.png">
+<style>
+@font-face{font-family:"Cormorant";src:url(fonts/CormorantGaramond.ttf);font-weight:300 700;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(fonts/CormorantGaramond-Italic.ttf);font-style:italic;font-weight:300 700;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/Inter.ttf);font-weight:100 900;font-display:swap}
+:root{--bg:#0a0a0a;--panel:#131313;--line:#262626;--text:#ece8e0;--mute:#9a958b;--gold:#d4a84b}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,sans-serif}
+a{color:inherit}
+h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:500;line-height:1.1}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.eyebrow{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:#0a0a0acc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav .brand{font-family:Cormorant,serif;font-size:24px;text-decoration:none}
+nav ul{display:flex;gap:26px;list-style:none;padding:0;font-size:14px;color:var(--mute)}
+nav ul a{text-decoration:none}nav ul a:hover{color:var(--text)}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-weight:600;font-size:15px;transition:.2s}
+.btn.fill{background:var(--gold);color:#111}
+.btn:hover{background:var(--gold);color:#111}
+.btn.fill:hover{filter:brightness(1.1)}
+.hero{text-align:center;padding:96px 0 56px}
+.hero h1{font-size:clamp(44px,7vw,84px);margin:18px auto 22px;max-width:860px}
+.hero h1 em{color:var(--gold)}
+.hero p.lead{color:var(--mute);font-size:19px;max-width:640px;margin:0 auto 34px}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.shot{margin-top:60px;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px #000a}
+.shot img{display:block;width:100%;height:auto}
+section{padding:84px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(34px,4.5vw,52px);margin:10px 0 14px}
+section>.wrap>p.sub{color:var(--mute);max-width:620px;margin-bottom:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+.card h3{font-size:26px;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+.split{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
+.split.rev{grid-template-columns:1.2fr 1fr}.split.rev .txt{order:2}
+.split .shot{margin:0}
+.split ul{padding-left:18px;color:var(--mute);margin-top:14px}.split li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-weight:500}
+.ok{color:var(--gold)}
+.os{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.os .card h3{font-size:28px}
+kbd{background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 8px;font:13px Inter,sans-serif}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 30px;font-size:15px}
+.keys span{white-space:nowrap}.keys div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:800px){.split,.split.rev{grid-template-columns:1fr}.split.rev .txt{order:0}nav ul{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#">Reveluz Capture</a>
+  <ul><li><a href="#funciones">Funciones</a></li><li><a href="#clienta">Con la clienta</a></li><li><a href="#camaras">Cámaras</a></li><li><a href="#descargar">Descargar</a></li></ul>
+  <a class="btn" href="#descargar" style="padding:8px 18px;font-size:14px">Descargar</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Tethering para estudios fotográficos</div>
+  <h1>Dispara. La clienta <em>elige</em> al momento.</h1>
+  <p class="lead">Las fotos pasan de tu cámara Sony Alpha a la pantalla mientras trabajas, por USB o Wi-Fi. Sin nube, sin suscripción, sin base de datos.</p>
+  <div class="cta">
+    <a class="btn fill" href="https://github.com/kgencuadre/reveluz-capture/releases/latest">Descargar la última versión</a>
+    <a class="btn" href="#funciones">Ver qué hace</a>
+  </div>
+  <div class="shot"><img src="img/inicio.png" alt="Pantalla de inicio de Reveluz Capture" width="1600" height="1000"></div>
+</div></header>
+
+<section id="funciones"><div class="wrap">
+  <div class="eyebrow">Funciones</div>
+  <h2>Pensada para el ritmo de un estudio</h2>
+  <p class="sub">Del disparo a la entrega, sin salir de una sola aplicación.</p>
+  <div class="grid">
+    <div class="card"><h3>Captura por USB o Wi-Fi</h3><p>Conexión PTP/IP, búsqueda de cámaras en la red y varias cámaras a la vez. Si se corta la conexión, recupera las fotos que faltan.</p></div>
+    <div class="card"><h3>Galería de dos módulos</h3><p><b>Sesión</b> para disparar y <b>Selección</b> para elegir. Hoja de contactos, modo «Última» y comparación de 2 a 4 fotos.</p></div>
+    <div class="card"><h3>Elegir y puntuar</h3><p>Marca elegidas y da de 1 a 5 estrellas, también a varias fotos a la vez. Filtros con contador y deshacer hasta 50 pasos.</p></div>
+    <div class="card"><h3>Entrega a Lightroom</h3><p>Lista de nombres de las elegidas para Lightroom o Capture One, en RAW o JPG: copiar, guardar, enviar por correo o Taildrop.</p></div>
+    <div class="card"><h3>Perfiles de estudio</h3><p>Tu color, tus tipografías, tu imagen de marca. Cambia de perfil al instante e impórtalos o expórtalos.</p></div>
+    <div class="card"><h3>Varios puestos</h3><p>Conecta varios ordenadores del estudio con Tailscale: copia de sesiones, elecciones unificadas y avisos de hora de cámara.</p></div>
+  </div>
+</div></section>
+
+<section id="clienta"><div class="wrap">
+  <div class="split">
+    <div class="txt">
+      <div class="eyebrow">Con la clienta</div>
+      <h2>Que vea, elija y decida</h2>
+      <p style="color:var(--mute)">El <b>modo cliente con PIN</b> bloquea la app para que solo pueda ver y elegir, incluso si se reinicia.</p>
+      <ul>
+        <li>Visor para la clienta en una segunda pantalla</li>
+        <li>Paquetes y precios por tramos de fotos, abonos y maquillaje</li>
+        <li>Tú decides si ve los precios</li>
+        <li>Zoom hasta 12× y tira de miniaturas</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="img/seleccion.png" alt="Galería en modo Selección" loading="lazy"></div>
+  </div>
+  <div class="split rev" style="margin-top:80px">
+    <div class="txt">
+      <div class="eyebrow">Visor</div>
+      <h2>Cada detalle, a pantalla completa</h2>
+      <p style="color:var(--mute)">Elige, puntúa y borra sin salir del visor. Lo borrado va a la papelera del sistema, nunca se pierde por error.</p>
+    </div>
+    <div class="shot"><img src="img/visor.png" alt="Visor de fotos" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section id="camaras"><div class="wrap">
+  <div class="eyebrow">Cámaras compatibles</div>
+  <h2>Hecha para Sony Alpha</h2>
+  <p class="sub">Construida sobre libgphoto2. Otros modelos en modo «PC Remote» pueden funcionar, pero no se han probado.</p>
+  <div class="card"><table>
+    <tr><th>Cámara</th><th>USB</th><th>Wi-Fi</th></tr>
+    <tr><td>Sony a7C (ILCE-7C)</td><td class="ok">✔</td><td class="ok">✔</td></tr>
+    <tr><td>Sony a7R IV (ILCE-7RM4 / 7RM4A)</td><td class="ok">✔</td><td>—</td></tr>
+  </table></div>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><h3>1 · Modo «PC Remote»</h3><p>Actívalo en la cámara, por USB o por Wi-Fi.</p></div>
+    <div class="card"><h3>2 · Tamaño 2M, destino PC+tarjeta</h3><p>Las fotos llegan rápido y el RAW queda en la tarjeta.</p></div>
+    <div class="card"><h3>3 · Nombre y a disparar</h3><p>Escribe el nombre de la clienta, pulsa <b>Iniciar</b>.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">Atajos</div>
+  <h2>Todo al alcance del teclado</h2>
+  <p class="sub">En macOS, <kbd>Ctrl</kbd> es <kbd>Cmd</kbd>.</p>
+  <div class="keys">
+    <div>Abrir el visor<span><kbd>Espacio</kbd></span></div>
+    <div>Marcar como elegida<span><kbd>Intro</kbd></span></div>
+    <div>Estrellas<span><kbd>1</kbd>–<kbd>5</kbd></span></div>
+    <div>Sesión / Selección<span><kbd>M</kbd></span></div>
+    <div>Seguir la última<span><kbd>U</kbd></span></div>
+    <div>Datos EXIF<span><kbd>I</kbd></span></div>
+    <div>Bloquear (modo cliente)<span><kbd>L</kbd></span></div>
+    <div>Solo elegidas<span><kbd>E</kbd></span></div>
+    <div>Deshacer<span><kbd>Ctrl</kbd>+<kbd>Z</kbd></span></div>
+    <div>Exportar foto<span><kbd>Ctrl</kbd>+<kbd>E</kbd></span></div>
+  </div>
+</div></section>
+
+<section id="descargar"><div class="wrap">
+  <div class="eyebrow">Descargar</div>
+  <h2>Gratis y de código abierto</h2>
+  <p class="sub">Licencia GPL-3.0. Tus fotos viven en una carpeta por sesión, con un <code>session.json</code> al lado. Nada de nube.</p>
+  <div class="os">
+    <div class="card"><h3>macOS</h3><p>Apple Silicon, macOS 14.4 o posterior. Abre el <code>.dmg</code> y arrastra a Aplicaciones. La primera vez: Ajustes del Sistema → Privacidad y seguridad → <b>Abrir igualmente</b>.</p></div>
+    <div class="card"><h3>Windows</h3><p>64 bits. Descomprime el ZIP y abre el ejecutable. Para USB, instala una vez el controlador WinUSB con el <code>zadig.exe</code> incluido; por Wi-Fi no hace falta nada.</p></div>
+    <div class="card"><h3>Linux</h3><p>x86_64. AppImage o script de instalación para Ubuntu/Debian, Fedora y Arch.</p></div>
+  </div>
+  <p style="margin-top:34px"><a class="btn fill" href="https://github.com/kgencuadre/reveluz-capture/releases/latest">Ir a las descargas</a></p>
+  <p style="margin-top:18px;color:var(--mute);font-size:14px">La app aún no está firmada ni notarizada, por eso macOS y Windows piden confirmación la primera vez.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Reveluz Capture · de la familia Reveluz</span>
+  <span><a href="https://github.com/kgencuadre/reveluz-capture">Código en GitHub</a> · GPL-3.0 · Tipografías con licencia OFL</span>
+</div></footer>
+</body>
+</html>
